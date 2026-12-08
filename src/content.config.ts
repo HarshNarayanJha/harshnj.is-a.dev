@@ -48,7 +48,7 @@ const experiences = defineCollection({
       level: z.number().int().positive(),
       at: z.string(),
       current: z.boolean().optional(),
-      logo: z.preprocess(val => (val ? `@/img/work/${val}` : ""), image()).optional(),
+      logo: z.preprocess(val => (val ? `@/img/work/${val}` : ""), image().optional()),
       link: z.string().optional(),
       location: z.string(),
       description: z.string(),
@@ -65,7 +65,7 @@ const blogs = defineCollection({
       pubDate: z.date().optional(),
       description: z.string().max(160),
       author: z.string(),
-      image: z.preprocess(val => (val ? `@/img/blogs/${val}` : ""), image()).optional(),
+      image: z.preprocess(val => (val ? `@/img/blogs/${val}` : ""), image().optional()),
       tags: z.array(z.string()),
       theme: z.enum(["green", "blue", "normal"]).optional().default("normal"),
       // visible blogs are listed, hidden blogs are not listed, but are accessible via direct URL
@@ -80,7 +80,10 @@ const milestones = defineCollection({
     z.object({
       title: z.string(),
       thumbnail: z.preprocess(val => (val ? `@/img/milestones/${val}` : ""), image()),
-      document: z.preprocess(val => (val ? `/milestones/${val}` : ""), z.string()),
+      document: z.preprocess(
+        val => (val ? `/milestones/${val}` : ""),
+        z.string().optional().default(""),
+      ),
       urls: z
         .array(
           z.object({
