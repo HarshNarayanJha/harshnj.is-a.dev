@@ -19,7 +19,7 @@ export default defineConfig({
     prefetchAll: true,
   },
   server: {
-    allowedHosts: ["harshnj-garuda.tailf85ff4.ts.net"],
+    allowedHosts: ["harshnj-garuda"],
   },
   image: {
     layout: "constrained",
